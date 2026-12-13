@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/power/supply/lionsemi,ln8000.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Lion Semiconductor LN8000 switched-capacitor charger
+
+maintainers:
+  - Parsa Jafari <parsajfri42@gmail.com>
+
+description:
+  The LN8000 is a 2:1 switched-capacitor (charge pump) battery charger with
+  an I2C interface. It sits on the USB input and carries an input (VAC)
+  over-voltage protection whose power-on threshold is 6.5 V.
+
+properties:
+  compatible:
+    const: lionsemi,ln8000
+
+  reg:
+    maxItems: 1
+
+  interrupts:
+    maxItems: 1
+
+  lionsemi,vac-ovp-microvolt:
+    description:
+      Input (VAC) over-voltage protection threshold. The input switch opens
+      above it, so it must sit above the highest VBUS the board negotiates.
+    enum: [6500000, 11000000, 12000000, 13000000]
+    default: 11000000
+
+required:
+  - compatible
+  - reg
+
+additionalProperties: false
+
+examples:
+  - |
+    i2c {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        charger@51 {
+            compatible = "lionsemi,ln8000";
+            reg = <0x51>;
+            lionsemi,vac-ovp-microvolt = <11000000>;
+        };
+    };

@@ -201,7 +201,19 @@
 	status = "okay";
 
 	/* ovti,wl2866d (cam regulator) @ 28 */
-	/* lionsemi,ln8000 (charger) @ 51 */
+
+	/*
+	 * LN8000 2:1 charge pump. Only its VAC input OVP matters here: it
+	 * powers up at 6.5 V and cuts USBIN during a 5 -> 9 V PD transition.
+	 * 11 V leaves 9 V PD headroom; downstream uses 13 V for direct
+	 * charging, which this kernel does not do.
+	 */
+	charger@51 {
+		compatible = "lionsemi,ln8000";
+		reg = <0x51>;
+		lionsemi,vac-ovp-microvolt = <11000000>;
+	};
+
 	/* awinic,aw8624 (haptics) @ 5a */
 	/* ti,bq2597x (charger) @ 66 */
 };
